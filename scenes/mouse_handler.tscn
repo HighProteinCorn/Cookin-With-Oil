@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cfllmordpdgm5"]
+
+[ext_resource type="Script" uid="uid://wq5xniep1nr0" path="res://scripts/mouse_handler.gd" id="1_1mrws"]
+
+[node name="MouseHandler" type="Node2D" unique_id=1481977314]
+script = ExtResource("1_1mrws")

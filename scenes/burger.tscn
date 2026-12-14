@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://d3u4ko72v6u84"]
+
+[ext_resource type="Script" uid="uid://di7sf6bm8by0s" path="res://scripts/burger.gd" id="1_lp3hx"]
+[ext_resource type="Texture2D" uid="uid://di5g4x564nhkj" path="res://sprites/bun_bot.png" id="2_nam63"]
+[ext_resource type="Texture2D" uid="uid://bb5eta4t7qbxi" path="res://sprites/tray.png" id="3_nam63"]
+[ext_resource type="Texture2D" uid="uid://k2s5ge64f7s3" path="res://sprites/tray_tablet.png" id="4_btekn"]
+[ext_resource type="FontFile" uid="uid://bx2wpn3ji2has" path="res://deltarune-8-bit-font-cyrillic.ttf" id="5_kk3p5"]
+[ext_resource type="Texture2D" uid="uid://c3bc1inys8vpf" path="res://sprites/button_target.png" id="6_83oce"]
+[ext_resource type="Texture2D" uid="uid://cah8cp3l4d80g" path="res://sprites/button_target_press.png" id="7_kiav6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vicwh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hedw8"]
+font = ExtResource("5_kk3p5")
+font_size = 64
+font_color = Color(0.90588236, 0.7411765, 0.13725491, 1)
+
+[node name="Burger" type="Node2D" unique_id=1707659508]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_lp3hx")
+
+[node name="BunBot" type="Sprite2D" parent="." unique_id=1521050943]
+texture = ExtResource("2_nam63")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=346038984]
+position = Vector2(0, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1753574955]
+shape = SubResource("RectangleShape2D_vicwh")
+
+[node name="Tray" type="Sprite2D" parent="." unique_id=2129190878]
+z_index = -1
+position = Vector2(100, 0)
+texture = ExtResource("3_nam63")
+
+[node name="TrayTablet" type="Sprite2D" parent="." unique_id=316440800]
+position = Vector2(200, -115)
+texture = ExtResource("4_btekn")
+
+[node name="TabletLabel" type="Label" parent="." unique_id=524623468]
+z_index = 1
+offset_left = 144.0
+offset_top = -230.0
+offset_right = 258.0
+offset_bottom = -158.0
+text = "1"
+label_settings = SubResource("LabelSettings_hedw8")
+horizontal_alignment = 1
+
+[node name="ForwardButton" type="TextureButton" parent="." unique_id=799555807]
+offset_left = 205.0
+offset_top = -80.0
+offset_right = 285.0
+texture_normal = ExtResource("6_83oce")
+texture_pressed = ExtResource("7_kiav6")
+texture_hover = ExtResource("6_83oce")
+texture_disabled = ExtResource("6_83oce")
+texture_focused = ExtResource("6_83oce")
+
+[node name="BackButton" type="TextureButton" parent="." unique_id=941942948]
+offset_left = 115.0
+offset_top = -80.0
+offset_right = 195.0
+texture_normal = ExtResource("6_83oce")
+texture_pressed = ExtResource("7_kiav6")
+texture_hover = ExtResource("6_83oce")
+texture_disabled = ExtResource("6_83oce")
+texture_focused = ExtResource("6_83oce")
+flip_h = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

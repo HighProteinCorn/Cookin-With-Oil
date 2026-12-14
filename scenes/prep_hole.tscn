@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c5hwmomidwvnm"]
+
+[ext_resource type="Script" uid="uid://dfsj3fx76som7" path="res://scripts/trash_hole.gd" id="1_21y16"]
+[ext_resource type="Texture2D" uid="uid://c356tsii23e8x" path="res://sprites/cooked_hole.png" id="1_dfd02"]
+[ext_resource type="PackedScene" uid="uid://bv0exifcu5tm3" path="res://scenes/burger_magnet.tscn" id="3_2keml"]
+
+[node name="PrepHole" type="Node2D" unique_id=1648827439]
+script = ExtResource("1_21y16")
+
+[node name="CookedHole" type="Sprite2D" parent="." unique_id=1654614369]
+texture = ExtResource("1_dfd02")
+
+[node name="BurgerMagnet" parent="." unique_id=423030979 instance=ExtResource("3_2keml")]
+scale = Vector2(1.35, 1)
+magnet_use = 3

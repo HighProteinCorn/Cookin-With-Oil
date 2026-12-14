@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bv0exifcu5tm3"]
+
+[ext_resource type="Script" uid="uid://e8astd70vwsm" path="res://scripts/burger_magnet.gd" id="1_pljsl"]
+[ext_resource type="Texture2D" uid="uid://wvri3ba7rbsv" path="res://sprites/burger_outline.png" id="2_2sxqy"]
+[ext_resource type="AudioStream" uid="uid://bnkbg36kvsiiq" path="res://sounds/sizzle.ogg" id="3_2sxqy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vicwh"]
+
+[node name="BurgerMagnet" type="Node2D" unique_id=423030979 groups=["BurgerMagnet"]]
+texture_filter = 1
+script = ExtResource("1_pljsl")
+
+[node name="BurgerOutline" type="Sprite2D" parent="." unique_id=1764258926]
+texture = ExtResource("2_2sxqy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1083870274]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1504173989]
+scale = Vector2(10, 6)
+shape = SubResource("CircleShape2D_vicwh")
+
+[node name="sizzle" type="AudioStreamPlayer2D" parent="." unique_id=731424830]
+stream = ExtResource("3_2sxqy")
+volume_db = -6.0
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

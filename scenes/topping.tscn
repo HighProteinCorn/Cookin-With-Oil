@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bajhyus24si1q"]
+
+[ext_resource type="Script" uid="uid://r5sy4n7na4nn" path="res://scripts/topping.gd" id="1_gnkdt"]
+[ext_resource type="Texture2D" uid="uid://cih6hhijxatdx" path="res://sprites/lettuce.png" id="2_jabnp"]
+[ext_resource type="AudioStream" uid="uid://b4v66ltrdmlaq" path="res://sounds/Bir Poop Splat-SoundBible.com-157212383.wav" id="3_gnkdt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vicwh"]
+
+[node name="Topping" type="Node2D" unique_id=1228642545 groups=["Topping"]]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_gnkdt")
+
+[node name="ToppingTop" type="Sprite2D" parent="." unique_id=1932430655 groups=["Topping"]]
+
+[node name="ToppingBot" type="Sprite2D" parent="." unique_id=206613173 groups=["Topping"]]
+texture = ExtResource("2_jabnp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=363076926 groups=["Topping"]]
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1715744067 groups=["Topping"]]
+scale = Vector2(10, 5)
+shape = SubResource("CircleShape2D_vicwh")
+
+[node name="splat" type="AudioStreamPlayer2D" parent="." unique_id=1221237862]
+stream = ExtResource("3_gnkdt")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

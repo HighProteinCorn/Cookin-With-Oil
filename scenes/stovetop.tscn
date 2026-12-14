@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dchdcp6vhgi1l"]
+
+[ext_resource type="PackedScene" uid="uid://e4uhuq4g5h7" path="res://scenes/pattygen.tscn" id="1_q05rt"]
+[ext_resource type="PackedScene" uid="uid://cfllmordpdgm5" path="res://scenes/mouse_handler.tscn" id="2_nxa1y"]
+[ext_resource type="PackedScene" uid="uid://bv0exifcu5tm3" path="res://scenes/burger_magnet.tscn" id="3_yhj3b"]
+[ext_resource type="PackedScene" uid="uid://f4nmlkvecnoh" path="res://scenes/grill.tscn" id="3_yod5x"]
+[ext_resource type="PackedScene" uid="uid://3qi51ufa7wa8" path="res://scenes/burger_stack.tscn" id="5_aucxj"]
+
+[node name="Node2D" type="Node2D" unique_id=80987692]
+y_sort_enabled = true
+
+[node name="MouseHandler" parent="." unique_id=1481977314 instance=ExtResource("2_nxa1y")]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera2D" parent="." unique_id=359940232]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="BurgerMagnet" parent="." unique_id=423030979 instance=ExtResource("3_yhj3b")]
+position = Vector2(-548, -313)
+
+[node name="PattyGen" parent="." unique_id=1894666821 instance=ExtResource("1_q05rt")]
+y_sort_enabled = true
+position = Vector2(-321, 38)
+
+[node name="BurgerGen" parent="." unique_id=219621391 instance=ExtResource("1_q05rt")]
+y_sort_enabled = true
+position = Vector2(-457, 47)
+
+[node name="BurgerMagnet2" parent="." unique_id=1681805892 instance=ExtResource("3_yhj3b")]
+position = Vector2(-527, -147)
+
+[node name="Grill" parent="." unique_id=507200395 instance=ExtResource("3_yod5x")]
+position = Vector2(100, 50)
+
+[node name="BurgerStack" parent="." unique_id=856750220 instance=ExtResource("5_aucxj")]
+position = Vector2(-303, -142)

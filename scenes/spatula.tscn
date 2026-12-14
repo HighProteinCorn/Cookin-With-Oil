@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://634rspfpq2h7"]
+
+[ext_resource type="Script" uid="uid://cwo4tgtwh2km2" path="res://scripts/spatula.gd" id="1_ybuw3"]
+[ext_resource type="Texture2D" uid="uid://lfhwf63s5jig" path="res://sprites/arm.png" id="2_6bpq7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vicwh"]
+
+[node name="Spatula" type="Node2D" unique_id=912620817]
+z_index = 4
+script = ExtResource("1_ybuw3")
+
+[node name="Arm" type="Sprite2D" parent="." unique_id=1942757055]
+position = Vector2(0, 400)
+texture = ExtResource("2_6bpq7")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=452608001]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=160963603]
+position = Vector2(0, 360)
+scale = Vector2(6, 40)
+shape = SubResource("RectangleShape2D_vicwh")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

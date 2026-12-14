@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dc07i7pl1i648"]
+
+[ext_resource type="Texture2D" uid="uid://bys035dx1blqw" path="res://sprites/topping_holder.png" id="1_dkwvp"]
+[ext_resource type="Script" uid="uid://b3f82pmu4j2uy" path="res://scripts/topping_holder.gd" id="1_owplp"]
+[ext_resource type="Texture2D" uid="uid://cih6hhijxatdx" path="res://sprites/lettuce.png" id="3_f4or3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f4or3"]
+
+[node name="ToppingHolder" type="Node2D" unique_id=36363298]
+texture_filter = 1
+script = ExtResource("1_owplp")
+topping = 6
+
+[node name="ToppingHolder" type="Sprite2D" parent="." unique_id=178801811]
+texture = ExtResource("1_dkwvp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=94632191]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=49800370]
+position = Vector2(0, 10)
+scale = Vector2(14, 5)
+shape = SubResource("RectangleShape2D_f4or3")
+
+[node name="FakeTopping" type="Sprite2D" parent="." unique_id=1110119925]
+texture = ExtResource("3_f4or3")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

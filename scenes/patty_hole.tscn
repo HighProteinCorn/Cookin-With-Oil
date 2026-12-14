@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cgy41g4d5ci8r"]
+
+[ext_resource type="Script" uid="uid://cmxyhs5br57no" path="res://scripts/patty_hole.gd" id="1_iq2ed"]
+[ext_resource type="Texture2D" uid="uid://25afa1i7cwhx" path="res://sprites/patty_hole.png" id="2_0x18o"]
+
+[node name="PattyHole" type="Node2D" unique_id=931953449]
+z_index = -1
+script = ExtResource("1_iq2ed")
+
+[node name="PattyHole" type="Sprite2D" parent="." unique_id=1039455997]
+texture = ExtResource("2_0x18o")

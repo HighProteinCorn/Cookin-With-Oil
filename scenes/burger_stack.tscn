@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://3qi51ufa7wa8"]
+
+[ext_resource type="Script" uid="uid://bieqqr25pd5lu" path="res://scripts/burger_stack.gd" id="1_6w478"]
+[ext_resource type="Texture2D" uid="uid://b2w65pxdtkwd7" path="res://sprites/burgerstack.png" id="2_tawmf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lnbev"]
+radius = 9.499999
+height = 40.0
+
+[node name="BurgerStack" type="Node2D" unique_id=856750220]
+script = ExtResource("1_6w478")
+
+[node name="Burgerstack" type="Sprite2D" parent="." unique_id=1678602139]
+texture_filter = 1
+texture = ExtResource("2_tawmf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=445496409]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1752639320]
+position = Vector2(-9, -9)
+scale = Vector2(10, 5)
+shape = SubResource("CapsuleShape2D_lnbev")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

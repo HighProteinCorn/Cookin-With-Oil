@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://t7j8v5wth4l7"]
+
+[ext_resource type="Texture2D" uid="uid://d337cj00pfvyn" path="res://sprites/grill.png" id="1_78wkr"]
+[ext_resource type="Script" uid="uid://dek810kdn8dmq" path="res://scripts/grill.gd" id="1_oh5tn"]
+[ext_resource type="PackedScene" uid="uid://bv0exifcu5tm3" path="res://scenes/burger_magnet.tscn" id="2_udiaq"]
+
+[node name="Grill" type="Node2D" unique_id=507200395]
+z_index = -1
+script = ExtResource("1_oh5tn")
+
+[node name="sprite_grill" type="Sprite2D" parent="." unique_id=652439100]
+texture_filter = 1
+texture = ExtResource("1_78wkr")
+
+[node name="BurgerMagnet" parent="." unique_id=423030979 instance=ExtResource("2_udiaq")]
+position = Vector2(-225, -150)
+magnet_use = 1
+
+[node name="BurgerMagnet2" parent="." unique_id=421455511 instance=ExtResource("2_udiaq")]
+position = Vector2(0, -150)
+magnet_use = 1
+
+[node name="BurgerMagnet3" parent="." unique_id=376405544 instance=ExtResource("2_udiaq")]
+position = Vector2(225, -150)
+magnet_use = 1
+
+[node name="BurgerMagnet4" parent="." unique_id=525233943 instance=ExtResource("2_udiaq")]
+position = Vector2(-225, 0)
+magnet_use = 1
+
+[node name="BurgerMagnet5" parent="." unique_id=77622000 instance=ExtResource("2_udiaq")]
+magnet_use = 1
+
+[node name="BurgerMagnet6" parent="." unique_id=107094799 instance=ExtResource("2_udiaq")]
+position = Vector2(225, 0)
+magnet_use = 1
+
+[node name="BurgerMagnet7" parent="." unique_id=1905065142 instance=ExtResource("2_udiaq")]
+position = Vector2(-225, 150)
+magnet_use = 1
+
+[node name="BurgerMagnet8" parent="." unique_id=598687528 instance=ExtResource("2_udiaq")]
+position = Vector2(0, 150)
+magnet_use = 1
+
+[node name="BurgerMagnet9" parent="." unique_id=1005741537 instance=ExtResource("2_udiaq")]
+position = Vector2(225, 150)
+magnet_use = 1

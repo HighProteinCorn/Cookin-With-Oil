@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dh3tdwnrr8s37"]
+
+[ext_resource type="Texture2D" uid="uid://cwrhkohj8tuuw" path="res://sprites/dropzone.png" id="1_f4p5d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vicwh"]
+
+[node name="ToppingFall" type="Node2D" unique_id=323393560 groups=["ToppingFall"]]
+texture_filter = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1954188692 groups=["ToppingFall"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=959123837 groups=["ToppingFall"]]
+scale = Vector2(13, 15)
+shape = SubResource("RectangleShape2D_vicwh")
+
+[node name="Dropzone" type="Sprite2D" parent="." unique_id=1777959496]
+texture = ExtResource("1_f4p5d")

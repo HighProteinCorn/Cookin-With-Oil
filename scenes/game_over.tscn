@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dhq6p3jxp7bq1"]
+
+[ext_resource type="Script" uid="uid://b3pfpjg7bx6yt" path="res://scenes/game_over.gd" id="1_tbwuq"]
+[ext_resource type="FontFile" uid="uid://bx2wpn3ji2has" path="res://deltarune-8-bit-font-cyrillic.ttf" id="1_xeevv"]
+[ext_resource type="AudioStream" uid="uid://dboxrl85af133" path="res://sounds/mortis.ogg" id="2_wqhvx"]
+[ext_resource type="Texture2D" uid="uid://c20tstetr14ci" path="res://sprites/button_retry.png" id="4_7m3ot"]
+[ext_resource type="Texture2D" uid="uid://15ex4yyyk7ha" path="res://sprites/button_retry_press.png" id="5_v3hpu"]
+[ext_resource type="Texture2D" uid="uid://cnla1agsu8tr4" path="res://sprites/button_quit.png" id="6_irg28"]
+[ext_resource type="Texture2D" uid="uid://duyitapr2mpq" path="res://sprites/button_quit_press.png" id="7_2jtsn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6jx3q"]
+font = ExtResource("1_xeevv")
+font_size = 128
+
+[sub_resource type="LabelSettings" id="LabelSettings_racf3"]
+font = ExtResource("1_xeevv")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbwuq"]
+font = ExtResource("1_xeevv")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_7m3ot"]
+font = ExtResource("1_xeevv")
+
+[node name="GameOver" type="Node2D" unique_id=313485463]
+texture_filter = 1
+script = ExtResource("1_tbwuq")
+
+[node name="GOText" type="Label" parent="." unique_id=1848459535]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -512.0
+offset_top = -250.0
+offset_right = 512.0
+offset_bottom = -107.0
+grow_horizontal = 2
+text = "Game Over"
+label_settings = SubResource("LabelSettings_6jx3q")
+horizontal_alignment = 1
+
+[node name="TimeText" type="Label" parent="." unique_id=1193443464]
+offset_left = -531.0
+offset_top = -80.0
+offset_right = -47.0
+offset_bottom = -43.0
+text = "Time Elapsed: 180"
+label_settings = SubResource("LabelSettings_racf3")
+horizontal_alignment = 1
+
+[node name="ScoreText" type="Label" parent="." unique_id=1767522804]
+offset_left = 130.0
+offset_top = -80.0
+offset_right = 386.0
+offset_bottom = -43.0
+text = "Score: 70"
+label_settings = SubResource("LabelSettings_tbwuq")
+
+[node name="ReasonText" type="Label" parent="." unique_id=1027596232]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_top = 221.0
+offset_right = 334.0
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "You died from the gremlins! 
+Make sure to check the vent every now and then."
+label_settings = SubResource("LabelSettings_7m3ot")
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=300051069]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=90147716]
+stream = ExtResource("2_wqhvx")
+volume_db = -10.0
+autoplay = true
+
+[node name="RetryButton" type="TextureButton" parent="." unique_id=1217308050]
+offset_left = -350.0
+offset_right = -100.0
+offset_bottom = 150.0
+texture_normal = ExtResource("4_7m3ot")
+texture_pressed = ExtResource("5_v3hpu")
+texture_hover = ExtResource("4_7m3ot")
+texture_disabled = ExtResource("4_7m3ot")
+texture_focused = ExtResource("4_7m3ot")
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=732742632]
+offset_left = 100.0
+offset_right = 350.0
+offset_bottom = 150.0
+texture_normal = ExtResource("6_irg28")
+texture_pressed = ExtResource("7_2jtsn")
+texture_hover = ExtResource("6_irg28")
+texture_disabled = ExtResource("6_irg28")
+texture_focused = ExtResource("6_irg28")

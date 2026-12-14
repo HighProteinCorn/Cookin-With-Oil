@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dcilgec5p6h8n"]
+
+[ext_resource type="PackedScene" uid="uid://cfllmordpdgm5" path="res://scenes/mouse_handler.tscn" id="1_bems3"]
+[ext_resource type="Script" uid="uid://dyjvklqc2t7xr" path="res://scripts/camera.gd" id="1_ibrlr"]
+[ext_resource type="PackedScene" uid="uid://3qi51ufa7wa8" path="res://scenes/burger_stack.tscn" id="2_v3ycp"]
+[ext_resource type="PackedScene" uid="uid://df0yvnosd5ssa" path="res://scenes/trash_hole.tscn" id="3_g3o0j"]
+[ext_resource type="PackedScene" uid="uid://f4nmlkvecnoh" path="res://scenes/grill.tscn" id="4_58u3k"]
+[ext_resource type="Texture2D" uid="uid://doxp5uoole5mj" path="res://sprites/bg_kitchen.png" id="5_v3ycp"]
+[ext_resource type="PackedScene" uid="uid://c5hwmomidwvnm" path="res://scenes/prep_hole.tscn" id="6_g3o0j"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_mwmjw"]
+
+[node name="Kitchen" type="Node2D" unique_id=1347722160]
+texture_filter = 1
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1014925873]
+unique_name_in_owner = true
+script = ExtResource("1_ibrlr")
+
+[node name="OrderStation" type="Button" parent="Camera" unique_id=770220608]
+offset_right = 8.0
+offset_bottom = 8.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_mwmjw")
+
+[node name="CookStation" type="Button" parent="Camera" unique_id=1479648009]
+offset_right = 8.0
+offset_bottom = 8.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_mwmjw")
+
+[node name="PrepStation" type="Button" parent="Camera" unique_id=1639287552]
+offset_left = -8.0
+offset_top = -271.0
+offset_bottom = -263.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_mwmjw")
+
+[node name="FightStation" type="Button" parent="Camera" unique_id=1250359262]
+offset_right = 8.0
+offset_bottom = 8.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_mwmjw")
+
+[node name="BgKitchen" type="Sprite2D" parent="." unique_id=775842797]
+visible = false
+z_index = -5
+texture_filter = 1
+texture = ExtResource("5_v3ycp")
+
+[node name="MouseHandler" parent="." unique_id=1481977314 instance=ExtResource("1_bems3")]
+unique_name_in_owner = true
+visible = false
+
+[node name="BurgerStack" parent="." unique_id=856750220 instance=ExtResource("2_v3ycp")]
+visible = false
+position = Vector2(-400, -150)
+
+[node name="TrashHole" parent="." unique_id=51587528 instance=ExtResource("3_g3o0j")]
+visible = false
+position = Vector2(-400, 235)
+
+[node name="Grill" parent="." unique_id=507200395 instance=ExtResource("4_58u3k")]
+visible = false
+position = Vector2(0, 70)
+
+[node name="PrepHole" parent="." unique_id=1648827439 instance=ExtResource("6_g3o0j")]
+visible = false
+position = Vector2(425, 235)

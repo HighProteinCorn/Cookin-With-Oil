@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://df0yvnosd5ssa"]
+
+[ext_resource type="Texture2D" uid="uid://cwwem1rmqjlgm" path="res://sprites/trash_hole.png" id="1_8q53n"]
+[ext_resource type="Script" uid="uid://dfsj3fx76som7" path="res://scripts/trash_hole.gd" id="1_g48b7"]
+[ext_resource type="PackedScene" uid="uid://bv0exifcu5tm3" path="res://scenes/burger_magnet.tscn" id="2_g48b7"]
+
+[node name="TrashHole" type="Node2D" unique_id=51587528]
+script = ExtResource("1_g48b7")
+
+[node name="TrashHole" type="Sprite2D" parent="." unique_id=706128135]
+texture_filter = 1
+texture = ExtResource("1_8q53n")
+
+[node name="BurgerMagnet" parent="." unique_id=423030979 instance=ExtResource("2_g48b7")]
+scale = Vector2(1.35, 1)
+magnet_use = 2

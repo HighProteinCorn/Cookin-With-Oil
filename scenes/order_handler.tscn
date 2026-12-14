@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b66ypfgllmu0f"]
+
+[ext_resource type="Script" uid="uid://bxal02b285jgy" path="res://scripts/order_handler.gd" id="1_y8mv7"]
+[ext_resource type="Texture2D" uid="uid://nd8g7s5duqgl" path="res://sprites/order_tablet.png" id="2_s8u6s"]
+[ext_resource type="PackedScene" uid="uid://d33et27elrc7d" path="res://scenes/send_button.tscn" id="3_relrq"]
+[ext_resource type="AudioStream" uid="uid://ckndg0stcpsfu" path="res://sounds/Store_Door_Chime-Mike_Koenig-570742973.wav" id="4_33tmy"]
+
+[node name="OrderHandler" type="Node2D" unique_id=1479955126]
+script = ExtResource("1_y8mv7")
+
+[node name="NewOrderTimer" type="Timer" parent="." unique_id=817127839]
+
+[node name="OrderTablet" type="Sprite2D" parent="." unique_id=1592436517]
+z_index = -2
+texture = ExtResource("2_s8u6s")
+
+[node name="SendButton" parent="." unique_id=385627963 instance=ExtResource("3_relrq")]
+position = Vector2(2704, 300)
+
+[node name="chime" type="AudioStreamPlayer2D" parent="." unique_id=680458242]
+stream = ExtResource("4_33tmy")
+max_distance = 4000.0
+
+[connection signal="timeout" from="NewOrderTimer" to="." method="_on_new_order_timer_timeout"]

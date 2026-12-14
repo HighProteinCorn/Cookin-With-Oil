@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1in3jynj7axh"
+path="res://.godot/imported/Hot Sizzling-SoundBible.com-403305607.wav-ca6aea99a140bd973e5477600c69c689.sample"
+
+[deps]
+
+source_file="res://sounds/Hot Sizzling-SoundBible.com-403305607.wav"
+dest_files=["res://.godot/imported/Hot Sizzling-SoundBible.com-403305607.wav-ca6aea99a140bd973e5477600c69c689.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

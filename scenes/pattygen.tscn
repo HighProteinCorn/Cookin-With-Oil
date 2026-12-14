@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://e4uhuq4g5h7"]
+
+[ext_resource type="Script" uid="uid://dysb84l5emxie" path="res://scripts/pattygen.gd" id="1_5gn6r"]
+[ext_resource type="Texture2D" uid="uid://cnv320ijm2gip" path="res://sprites/beef_raw_top.png" id="2_53nbx"]
+[ext_resource type="Texture2D" uid="uid://ohfddmvvy82w" path="res://sprites/beef_raw_bot.png" id="3_vhecg"]
+[ext_resource type="Texture2D" uid="uid://6pej2wh4h5vm" path="res://sprites/oilfx.png" id="4_53nbx"]
+[ext_resource type="AudioStream" uid="uid://b4v66ltrdmlaq" path="res://sounds/Bir Poop Splat-SoundBible.com-157212383.wav" id="5_vhecg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3c4bq"]
+
+[node name="PattyGen" type="Node2D" unique_id=219621391 groups=["PattyGen"]]
+y_sort_enabled = true
+script = ExtResource("1_5gn6r")
+
+[node name="PattyTop" type="Sprite2D" parent="." unique_id=2027033233]
+y_sort_enabled = true
+texture_filter = 1
+texture = ExtResource("2_53nbx")
+
+[node name="PattyBot" type="Sprite2D" parent="." unique_id=1657513667]
+y_sort_enabled = true
+texture_filter = 1
+texture = ExtResource("3_vhecg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=84105245]
+texture_filter = 1
+zoom = Vector2(6, 6)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=373968609]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=171324130]
+position = Vector2(0, -5)
+scale = Vector2(10, 5)
+shape = SubResource("CircleShape2D_3c4bq")
+
+[node name="Oilfx" type="Sprite2D" parent="." unique_id=735935148]
+visible = false
+texture = ExtResource("4_53nbx")
+
+[node name="splat" type="AudioStreamPlayer2D" parent="." unique_id=531675138]
+stream = ExtResource("5_vhecg")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

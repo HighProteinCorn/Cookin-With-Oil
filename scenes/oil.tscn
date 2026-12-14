@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlr6dxwf51x4i"]
+
+[ext_resource type="Texture2D" uid="uid://c6uk6yv27tel2" path="res://sprites/oil.png" id="1_vdcy5"]
+
+[node name="Oil" type="TextureRect" unique_id=597400439]
+texture = ExtResource("1_vdcy5")

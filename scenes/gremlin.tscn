@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://h04ux1bujaf6"]
+
+[ext_resource type="Script" uid="uid://bo1wn8s7q40xk" path="res://scripts/gremlin.gd" id="1_dj2bi"]
+[ext_resource type="Texture2D" uid="uid://ck2qhhmf6xwx4" path="res://sprites/gremlin_idle.png" id="2_gmp0t"]
+[ext_resource type="Texture2D" uid="uid://pd7viq8hlukv" path="res://sprites/gremlin_swipefx.png" id="3_gmp0t"]
+[ext_resource type="AudioStream" uid="uid://dn3tspfsgvfr" path="res://sounds/giggle.ogg" id="4_chym4"]
+[ext_resource type="AudioStream" uid="uid://2jiicpi3qx2y" path="res://sounds/swipe.ogg" id="5_d72uq"]
+[ext_resource type="AudioStream" uid="uid://c1j56dmpnsdbb" path="res://sounds/die.ogg" id="6_0o10n"]
+[ext_resource type="AudioStream" uid="uid://dbveh34wf6rx0" path="res://sounds/Sharp Punch-SoundBible.com-1947392621.wav" id="7_d72uq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vicwh"]
+size = Vector2(121.5, 87.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnbev"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dyhcu"]
+
+[node name="Gremlin" type="Node2D" unique_id=1980631918 node_paths=PackedStringArray("approach_timer", "firstjump_timer", "attack_timer", "jump_timer")]
+texture_filter = 1
+script = ExtResource("1_dj2bi")
+approach_timer = NodePath("InitialApproach")
+firstjump_timer = NodePath("InitialJump")
+attack_timer = NodePath("Attack")
+jump_timer = NodePath("Jump")
+
+[node name="GremlinSprite" type="Sprite2D" parent="." unique_id=923960713]
+texture = ExtResource("2_gmp0t")
+
+[node name="Swipe" type="Area2D" parent="." unique_id=418416439 groups=["GremlinSwipe"]]
+position = Vector2(10000, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Swipe" unique_id=1039245298 groups=["GremlinSwipe"]]
+position = Vector2(-1.25, 20.25)
+shape = SubResource("RectangleShape2D_vicwh")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1346717821 groups=["GremlinHitbox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1528674333 groups=["GremlinHitbox"]]
+scale = Vector2(10, 12)
+shape = SubResource("RectangleShape2D_lnbev")
+
+[node name="SwipeFx" type="Sprite2D" parent="." unique_id=1236981198]
+visible = false
+texture = ExtResource("3_gmp0t")
+
+[node name="InitialApproach" type="Timer" parent="." unique_id=659733764]
+wait_time = 30.0
+one_shot = true
+
+[node name="InitialJump" type="Timer" parent="." unique_id=1049238647]
+wait_time = 30.0
+one_shot = true
+
+[node name="Attack" type="Timer" parent="." unique_id=909729910]
+wait_time = 2.0
+one_shot = true
+
+[node name="Jump" type="Timer" parent="." unique_id=1936053341]
+wait_time = 5.0
+one_shot = true
+
+[node name="JumpArea" type="Area2D" parent="." unique_id=446131043 groups=["GremlinSwipe"]]
+position = Vector2(10000, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JumpArea" unique_id=348328352 groups=["GremlinSwipe"]]
+scale = Vector2(500, 500)
+shape = SubResource("RectangleShape2D_dyhcu")
+
+[node name="giggle" type="AudioStreamPlayer2D" parent="." unique_id=1764087597]
+stream = ExtResource("4_chym4")
+volume_db = -15.0
+max_distance = 8000.0
+
+[node name="yah" type="AudioStreamPlayer2D" parent="." unique_id=277663050]
+stream = ExtResource("5_d72uq")
+volume_db = -2.0
+
+[node name="aueugh" type="AudioStreamPlayer2D" parent="." unique_id=1092626039]
+stream = ExtResource("6_0o10n")
+volume_db = -2.0
+
+[node name="hit" type="AudioStreamPlayer2D" parent="." unique_id=597870967]
+stream = ExtResource("7_d72uq")
+
+[connection signal="input_event" from="Hitbox" to="." method="_on_hitbox_input_event"]

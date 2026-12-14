@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b1uoyytft38ah"]
+
+[ext_resource type="Texture2D" uid="uid://6p8e37kfjixc" path="res://sprites/bg_vent_top.png" id="1_hhoh0"]
+[ext_resource type="Script" uid="uid://bxnjjdphioyo0" path="res://scripts/vent.gd" id="1_oy8i4"]
+[ext_resource type="Texture2D" uid="uid://tsxat4bqxfpq" path="res://sprites/bg_vent_hole.png" id="2_42pey"]
+
+[node name="Vent" type="Node2D" unique_id=614898916]
+texture_filter = 1
+script = ExtResource("1_oy8i4")
+
+[node name="BgVentTop" type="Sprite2D" parent="." unique_id=1198893218]
+z_index = 2
+texture = ExtResource("1_hhoh0")
+
+[node name="BgVentHole" type="Sprite2D" parent="." unique_id=282175717]
+z_index = -1
+texture = ExtResource("2_42pey")
+
+[node name="GremlinTimer" type="Timer" parent="." unique_id=611433091]

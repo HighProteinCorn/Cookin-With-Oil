@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cxu37iwe7o673"]
+
+[ext_resource type="Script" uid="uid://dn3mm1grbdnen" path="res://scripts/display_topping.gd" id="1_dgo2s"]
+
+[node name="DisplayTopping" type="Sprite2D" unique_id=1720842669]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_dgo2s")
+
+[node name="PattyTop" type="Sprite2D" parent="." unique_id=75424780]

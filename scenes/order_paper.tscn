@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://xcdbwp8qajwl"]
+
+[ext_resource type="Script" uid="uid://be7lgyuoh2ca1" path="res://scripts/order_paper.gd" id="1_oowg7"]
+[ext_resource type="Texture2D" uid="uid://bvhp5no5nu4gk" path="res://sprites/order_paper.png" id="2_rkoxh"]
+[ext_resource type="FontFile" uid="uid://bx2wpn3ji2has" path="res://deltarune-8-bit-font-cyrillic.ttf" id="3_rkoxh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k0mf2"]
+font = ExtResource("3_rkoxh")
+font_color = Color(0, 0, 0, 1)
+
+[node name="OrderPaper" type="Node2D" unique_id=1861844244]
+texture_filter = 1
+script = ExtResource("1_oowg7")
+
+[node name="OrderPaper" type="Sprite2D" parent="." unique_id=1644022941]
+z_index = -1
+rotation = 3.1415927
+texture = ExtResource("2_rkoxh")
+
+[node name="Label" type="Label" parent="." unique_id=181593473]
+modulate = Color(0, 0, 0, 1)
+offset_left = -20.0
+offset_top = 273.0
+offset_right = 20.0
+offset_bottom = 296.0
+text = "1"
+label_settings = SubResource("LabelSettings_k0mf2")
+horizontal_alignment = 1
