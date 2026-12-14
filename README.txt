@@ -1,0 +1,1 @@
+This is a small game I made for The MFG Gambler's Jam. It isn't the best, and honestly was moreso for me to learn the basics of godot. I've made a few things in godot before, but this is the first thing that isn't just a simple platformer.
